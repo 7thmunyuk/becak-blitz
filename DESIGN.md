@@ -81,10 +81,13 @@ LICENSE                — MIT (kit starter)
 ## Screenshots (4, 1280×800 JPEG, each ≤256 KiB — gate caps)
 | # | File | Scene (?shot) | Must show |
 |---|---|---|---|
-| 1 | 1-start.jpg | start (title over attract mode) | Title BECAK BLITZ, becak, road, best score |
-| 2 | 2-play.jpg | play (~26 s autopilot) | Score top, lives corner, wave 1, passenger onboard |
-| 3 | 3-wave.jpg | wave (staged wave 3, dense traffic) | Score top, lives, WAVE 3, busy traffic, honk |
+| 1 | 1-play.jpg | play (~26 s autopilot) | COVER — Score top, lives corner, wave 1, passenger onboard |
+| 2 | 2-wave.jpg | wave (staged wave 3, dense traffic) | Score top, lives, WAVE 4, busy traffic, honk |
+| 3 | 3-start.jpg | start (title over attract mode) | Title BECAK BLITZ, becak, road, best score |
 | 4 | 4-end.jpg | end (autopilot short horizon → crash) | GAME OVER + final score + best + wave reached |
+
+**Order (v2):** gameplay is the cover (first by name) — the judge's contact sheet
+shows the cover large, so the cover must show the complete game, not the title.
 
 ## Risks
 - Autopilot for screenshots must actually deliver a passenger (play shot) and actually

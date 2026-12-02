@@ -90,3 +90,37 @@ numbers, so the submit decision is made on evidence, not on claims.
 - **No local grade exists** for this competition — the real grade happens on
   the server after submission. Nothing here guarantees a rank, only that
   the entry passes the file gate as far as it can be checked locally.
+
+## 7. v2 — Evaluasi + perbaikan (2 Des 2026, ~11:20 WIB; sesi evaluator terpisah)
+
+Boss memerintahkan evaluasi (11:02 WIB): kalau kurang menjanjikan, perbaiki.
+Hasil evaluasi lengkap: `EVALUASI-v2.md` (skor: orisinalitas 88, HUD 82, visual
+78, fun/balance 84, kelengkapan 92 — rata-rata ~85, "menjanjikan dengan catatan").
+
+**Yang diperbaiki (3 hal):**
+1. **Cover = gameplay.** Urutan screenshot diubah — `1-play.jpg` (gameplay, dulu
+   2-play) jadi cover, `2-wave.jpg` (retake bersih), `3-start.jpg` (dulu 1-start),
+   `4-end.jpg` (tetap). Alasan: contact sheet juri menampilkan cover BESAR; cover
+   title tidak menunjukkan HUD sama sekali. `shots.json` diperbarui.
+2. **Shot wave bersih.** `game/src/shots.js` — staging wave kini menunggu
+   `state.shake <= 0` DAN halte di luar zona HUD atas (`halte.y > 170`) sebelum
+   capture (bounded 900 langkah). Shot lama berantakan: HUD tertekan ke tepi atas
+   (pill skor terukur y≈8 bukan y≈15 — sisa screen shake) + papan HALTE + cincin
+   hijau menumpuk pill nyawa. Shot baru terukur: pill skor di y=15 (benar), halte
+   di bawah HUD, tidak tumpang tindih. Diverifikasi visual.
+3. **Favicon.** `game/index.html` — favicon data-URI (kotak kuning + huruf B merah).
+   Playtest sebelumnya mencatat 2 console error favicon 404 (bukan dari game).
+
+**Verifikasi ulang v2:**
+- Playtest CDP (keyboard sungguhan, setelah perbaikan): game over skor 50, 6
+  klakson, **nol console error, nol request gagal**.
+- 4 screenshot dilihat langsung (cover = gameplay, wave bersih, title, game over).
+- `main.ts` 2 run → `out/` dan `out2/` byte-identik (**deterministik**).
+  `out/dossier.json` 545.014 byte (dulu 583.524 — wave shot baru lebih kecil).
+- Gate lokal lolos: 13 file (game/ + screenshots/), 52.590 + 367.150 byte;
+  index.html 1.211 byte; **nol referensi jaringan** (satu-satunya match grep adalah
+  namespace `http://www.w3.org/2000/svg` DI DALAM data-URI favicon — bukan load
+  jaringan); 4 JPEG 1280×800 (68–108 KB); vendor byte-identik dengan kit
+  (sha256 `dc671875…f4376129`).
+- Push ke repo yang sama (commit baru) — lihat riwayat commit di GitHub.
+- **TIDAK submit** — tetap parkir sampai Boss setuju.

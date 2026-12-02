@@ -47,11 +47,15 @@ Payung = shield, Koin = +50).
 
 ## Screenshots (real renders, 1280×800 JPEG, seed 1)
 
+**Order (v2, after evaluation): the gameplay shot is the COVER (first by name) —
+the judge's contact sheet shows the cover large, so the cover must show the
+complete game (score/lives/wave), not the title.**
+
 | File | Shows |
 |---|---|
-| `screenshots/1-start.jpg` | Title screen: BECAK BLITZ, controls, "TEKAN ENTER / KLIK UNTUK MAIN" |
-| `screenshots/2-play.jpg` | Gameplay: SCORE 330, WAVE 1, 3 lives, halte + passenger aboard |
-| `screenshots/3-wave.jpg` | Wave 4: SCORE 915, "PICKUP +10", passenger waiting, 2 lives left |
+| `screenshots/1-play.jpg` | Gameplay (COVER): SCORE 330, WAVE 1, 3 lives, halte + passenger aboard |
+| `screenshots/2-wave.jpg` | Wave 4: SCORE 915, "PICKUP +10", passenger waiting, 2 lives left (retaken v2 — clean HUD, no shake shift, halte clear of the lives pill) |
+| `screenshots/3-start.jpg` | Title screen: BECAK BLITZ, controls, "TEKAN ENTER / KLIK UNTUK MAIN" |
 | `screenshots/4-end.jpg` | Game over: "SKOR AKHIR 330", BEST 330, WAVE 1 · 2 antar · 4 near-miss |
 
 ## Balance (measured in Node sims, seed 1)

@@ -130,6 +130,16 @@ export function stageShot(name, world) {
     for (let i = 0; i < 180 && world.state.becak.invincible > 0; i += 1) {
       if (world.step(STEP, autopilot(world.state, HORIZON_PLAY, true, 0), false) & EVENT_OVER) break;
     }
+    // Settle: wait out any screen shake and let the halte scroll clear of the
+    // top HUD zone, so the capture is clean (HUD pills unshifted, the halte
+    // sign + ring not overlapping the lives pill). Bounded so a bad-luck run
+    // cannot spin forever; a game over just ends the shot.
+    for (let i = 0; i < 900; i += 1) {
+      const s = world.state;
+      const halteClear = !s.halte || s.halte.y > 170;
+      if (s.shake <= 0 && halteClear) break;
+      if (world.step(STEP, autopilot(s, HORIZON_PLAY, true, 0), false) & EVENT_OVER) break;
+    }
     return { screen: world.state.lives === 0 ? SCREEN_OVER : SCREEN_PLAY, best: world.state.score };
   }
   if (name === 'play') {
