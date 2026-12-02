@@ -74,7 +74,10 @@ numbers, so the submit decision is made on evidence, not on claims.
   created 2026-12-02T03:44:23Z — after the competition opened).
 - Authenticated GitHub user verified as `7thmunyuk` with push access.
 - Local folder was never a git repo; pushed via the GitHub API (single
-  commit with all files). Commit SHA recorded in the parent's report.
+  commit with all files). Commit `7e3bdde18eef3aefbabd6252b5b6f14248c3e48e`
+  (2 Dec 2026 10:56 WIB), parent = initial commit, 21 files verified on
+  GitHub (sizes match local). vendor/makefun-game.ts byte-identical to the
+  kit (sha256 `dc671875…f4376129`, 56,282 bytes).
 
 ## 6. What is still open (needs Boss / parent, NOT this session)
 
